@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: spring-ai-chat-memory-plus
+  datasource:
+    url: jdbc:postgresql://localhost:5433/postgres
+    username: postgres
+    password: postgres
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      base-url: https://api.groq.com/openai
+      chat:
+        options:
+          model: ${OPENAI_MODEL:openai/gpt-oss-120b}
+    ollama:
+      embedding:
+        model: ${OLLAMA_EMBEDDING_MODEL:nomic-embed-text:latest}
+      init:
+        pull-model-strategy: when_missing
+    model:
+      chat: openai
+      embedding: ollama
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+        dimensions: 768
+    chat:
+      memory:
+        repository:
+          jdbc:
+            initialize-schema: always
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+logging:
+  level:
+    org.springframework.ai: TRACE
